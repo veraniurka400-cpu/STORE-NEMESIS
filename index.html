@@ -1,182 +1,221 @@
-\<!DOCTYPE html>
-
-\<html lang="es">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width,initial-scale=1">
-\<meta name="theme-color" content="#090a0f">
-\<title>STORE NEMESIS — Creator Hub\</title>
-\<style>
-\:root{color-scheme\:dark;--bg:#090a0f;--panel:#11131b;--panel2:#191c27;--line:#303442;--gold:#edbd5b;--text:#f5f4ef;--muted:#969baa;--green:#79d7a2}
-\*{box-sizing\:border-box}
-body{margin:0;background\:radial-gradient(ellipse at 75% -12%,#4a3517,transparent 34%),var(--bg);color\:var(--text);font:15px Inter,system-ui,Arial;min-height:100vh}
-button,input,select,textarea{font\:inherit}
-button{cursor\:pointer}
-.layout{display\:flex;min-height:100vh}
-.sidebar{width:245px;flex-shrink:0;padding:25px 16px;border-right:1px solid #ffffff12;background:#0b0d14;position\:sticky;top:0;height:100vh}
-.brand{font-size:20px;font-weight:950;letter-spacing:1px;margin:5px 10px 34px}
-.brand span,.gold{color\:var(--gold)}
-.brandmark{display\:inline-grid;place-items\:center;width:31px;height:31px;border:1px solid #92703b;border-radius:10px;margin-right:8px;color\:var(--gold)}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>STORE NEMESIS — Creator Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0f;--panel:#11131b;--panel2:#191c27;--line:#303442;--gold:#edbd5b;--text:#f5f4ef;--muted:#969baa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -12%,#4a3517,transparent 34%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;padding:25px 16px;border-right:1px solid #ffffff12;background:#0b0d14;position:sticky;top:0;height:100vh}
+.brand{font-size:20px;font-weight:950;letter-spacing:1px;margin:5px 10px 34px}.brand span,.gold{color:var(--gold)}
+.brandmark{display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid #92703b;border-radius:10px;margin-right:8px;color:var(--gold)}
 .nav-label{color:#6f7483;font-size:10px;font-weight:850;letter-spacing:1.7px;margin:24px 12px 9px}
-.nav button{display\:block;width:100%;border:1px solid transparent;background\:transparent;color:#aeb3c0;padding:12px;border-radius:12px;text-align\:left;margin:4px 0}
-.nav button\:hover,.nav button.active{background:#edbd5b15;border-color:#edbd5b35;color\:var(--gold)}
-.main{flex:1;min-width:0;padding:27px clamp(16px,4vw,58px) 55px;max-width:1700px;margin\:auto}
-.mobilehead{display\:none}
-.top{display\:flex;justify-content\:space-between;align-items\:center;gap:15px;margin-bottom:35px}
-.top-left{color\:var(--muted);font-size:13px}
-.profile-btn{display\:flex;align-items\:center;gap:9px;background:#171923;border:1px solid var(--line);color\:white;padding:10px 14px;border-radius:12px}
-.profile-icon{width:25px;height:25px;border-radius:50%;display\:grid;place-items\:center;background:#322a1c;color\:var(--gold)}
-.hero{position\:relative;overflow\:hidden;border:1px solid #ffffff12;border-radius:26px;padding\:clamp(24px,4vw,43px);background\:linear-gradient(115deg,#171923,#11131b 58%,#2a2114);margin-bottom:34px}
-.eyebrow{font-size:10px;letter-spacing:2.4px;color\:var(--gold);font-weight:900;margin-bottom:15px}
-.hero h1{font-size\:clamp(34px,5vw,59px);line-height:1.04;margin:0 0 13px}
-.hero p{color:#aeb2bf;max-width:600px;line-height:1.7;margin-bottom:26px}
-.searchbox{display\:flex;gap:10px;background:#090b12;border:1px solid #343746;padding:9px;border-radius:15px;max-width:850px}
-.searchbox input{flex:1;min-width:0;background\:transparent;border:0;color\:white;padding:9px 12px;outline\:none}
-.btn{border:0;border-radius:11px;background\:linear-gradient(135deg,#f4d17c,#bd842e);color:#211808;font-weight:850;padding:12px 19px}
-.btn\:disabled{opacity:.5;cursor\:not-allowed}
-.btn.secondary{background:#272b36;color\:white;border:1px solid #414655}
-.btn.danger{background:#542b2b;color:#ffd1d1}
-.filters{display\:flex;gap:10px;flex-wrap\:wrap;margin-top:14px}
-.filters select{background:#151822;color\:white;border:1px solid #303442;border-radius:10px;padding:10px}
-.sectionhead{display\:flex;justify-content\:space-between;align-items\:center;gap:12px;margin:30px 0 17px}
-.sectionhead h2{font-size:20px;margin:0}
-.muted{color\:var(--muted)}
-.grid{display\:grid;grid-template-columns\:repeat(auto-fill,minmax(220px,1fr));gap:17px}
-.card{background\:linear-gradient(145deg,#191c27,#11131b);border:1px solid #2c303d;border-radius:17px;overflow\:hidden;transition:.25s}
-.card\:hover{transform\:translateY(-5px);border-color:#a7803d}
-.thumb{height:150px;background:#202330;display\:grid;place-items\:center;overflow\:hidden;color\:var(--gold);font-size:38px}
-.thumb img{width:100%;height:100%;object-fit\:cover}
-.cardbody{padding:15px}
-.type{font-size:9px;color\:var(--gold);text-transform\:uppercase;letter-spacing:1.5px;font-weight:850}
-.card h3{font-size:14px;line-height:1.4;margin:8px 0}
-.description{font-size:12px;color\:var(--muted);line-height:1.5;min-height:34px}
-.actions{display\:flex;gap:8px;flex-wrap\:wrap;margin-top:14px}
-.actions button{flex:1;font-size:11px;font-weight:750;padding:10px 5px;border-radius:9px;border:1px solid #343846;background:#222631;color\:white}
-.actions .copy{background:#332918;border-color:#66502a;color:#f4d17c}
-.status{padding:18px;background:#12151e;border:1px solid #2c303c;border-radius:14px;color\:var(--muted);margin-top:16px;line-height:1.6}
-.status.error{border-color:#704343;color:#e6aaaa}
-.panel{display\:none;margin-top:35px;padding:22px;background:#11131b;border:1px solid #393443;border-radius:18px}
-.panel.open{display\:block}
-.panel h2{margin-top:0}
-.formgrid{display\:grid;grid-template-columns\:repeat(2,minmax(0,1fr));gap:12px}
-.field{display\:flex;flex-direction\:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:12px;color\:var(--muted)}
-.field input,.field textarea,.field select{width:100%;background:#090b12;border:1px solid #343746;border-radius:10px;padding:12px;color\:white}
-.field textarea{min-height:85px;resize\:vertical}
-.checkrow{display\:flex;align-items\:center;gap:9px;color\:var(--muted);font-size:13px}
-.panel-actions{display\:flex;gap:10px;flex-wrap\:wrap;margin-top:16px}
-.modal-backdrop{position\:fixed;inset:0;background:#020308d9;backdrop-filter\:blur(9px);z-index:20;display\:none;place-items\:center;padding:18px}
-.modal-backdrop.open{display\:grid}
-.modal{width\:min(460px,100%);background\:linear-gradient(145deg,#1b1e29,#10121a);border:1px solid #45404a;border-radius:22px;padding:25px}
-.modal-head{display\:flex;justify-content\:space-between;align-items\:center;margin-bottom:18px}
-.modal h2{font-size:21px;margin:0}
-.close{width:34px;height:34px;border-radius:10px;background:#272b36;border:1px solid #414655;color\:white}
-.modal p{color:#aeb3c0;line-height:1.65;font-size:13px}
-.modal .field{margin:12px 0}
-.modal .btn{width:100%;margin-top:12px}
-.footer{color:#717786;font-size:11px;line-height:1.7;margin-top:48px;padding-top:20px;border-top:1px solid #ffffff12}
-.footer strong{color:#d9bd82}
-@media(max-width:760px){
-.sidebar{display\:none}.main{padding:14px 13px 34px}
-.mobilehead{display\:flex;align-items\:center;justify-content\:space-between;margin-bottom:20px}
-.mobilehead .brand{margin:0;font-size:17px}
-.top{margin-bottom:22px}.top-left{font-size:11px}
-.hero{border-radius:20px;padding:25px 18px}
-.hero p{font-size:13px}
-.searchbox{flex-wrap\:wrap}.searchbox input{flex-basis:100%;padding:12px}
-.searchbox .btn{width:100%}
-.grid{grid-template-columns\:repeat(2,minmax(0,1fr));gap:10px}
-.thumb{height:112px}.cardbody{padding:10px}
-.card h3{font-size:12px}.actions{flex-direction\:column}
-.formgrid{grid-template-columns:1fr}
+.nav button{display:block;width:100%;border:1px solid transparent;background:transparent;color:#aeb3c0;padding:12px;border-radius:12px;text-align:left;margin:4px 0}
+.nav button:hover,.nav button.active{background:#edbd5b15;border-color:#edbd5b35;color:var(--gold)}
+.main{flex:1;min-width:0;padding:27px clamp(16px,4vw,58px) 55px;max-width:1700px;margin:auto}
+.mobilehead{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.top-left{color:var(--muted);font-size:13px}.profile-btn{display:flex;align-items:center;gap:9px;background:#171923;border:1px solid var(--line);color:white;padding:10px 14px;border-radius:12px}
+.profile-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#322a1c;color:var(--gold)}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:26px;padding:clamp(24px,4vw,43px);background:linear-gradient(115deg,#171923,#11131b 58%,#2a2114);margin-bottom:34px}
+.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);font-weight:900;margin-bottom:15px}
+.hero h1{font-size:clamp(34px,5vw,59px);line-height:1.04;margin:0 0 13px}.hero p{color:#aeb2bf;max-width:600px;line-height:1.7;margin-bottom:26px}
+.searchbox{display:flex;gap:10px;background:#090b12;border:1px solid #343746;padding:9px;border-radius:15px;max-width:850px}
+.searchbox input{flex:1;min-width:0;background:transparent;border:0;color:white;padding:9px 12px;outline:none}
+.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#f4d17c,#bd842e);color:#211808;font-weight:850;padding:12px 19px}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#272b36;color:white;border:1px solid #414655}.btn.danger{background:#542b2b;color:#ffd1d1}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.filters select{background:#151822;color:white;border:1px solid #303442;border-radius:10px;padding:10px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 17px}.sectionhead h2{font-size:20px;margin:0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.card{background:linear-gradient(145deg,#191c27,#11131b);border:1px solid #2c303d;border-radius:17px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#a7803d}.thumb{height:150px;background:#202330;display:grid;place-items:center;overflow:hidden;color:var(--gold);font-size:38px}
+.thumb img{width:100%;height:100%;object-fit:cover}.cardbody{padding:15px}.type{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-weight:850}
+.card h3{font-size:14px;line-height:1.4;margin:8px 0}.description{font-size:12px;color:var(--muted);line-height:1.5;min-height:34px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;font-size:11px;font-weight:750;padding:10px 5px;border-radius:9px;border:1px solid #343846;background:#222631;color:white}
+.actions .copy{background:#332918;border-color:#66502a;color:#f4d17c}.status{padding:18px;background:#12151e;border:1px solid #2c303c;border-radius:14px;color:var(--muted);margin-top:16px;line-height:1.6}
+.status.error{border-color:#704343;color:#e6aaaa}.panel{display:none;margin-top:35px;padding:22px;background:#11131b;border:1px solid #393443;border-radius:18px}.panel.open{display:block}
+.panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;background:#090b12;border:1px solid #343746;border-radius:10px;padding:12px;color:white}
+.field textarea{min-height:85px;resize:vertical}.checkrow{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}
+.panel-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-backdrop{position:fixed;inset:0;background:#020308d9;backdrop-filter:blur(9px);z-index:20;display:none;place-items:center;padding:18px}
+.modal-backdrop.open{display:grid}.modal{width:min(460px,100%);background:linear-gradient(145deg,#1b1e29,#10121a);border:1px solid #45404a;border-radius:22px;padding:25px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:21px;margin:0}
+.close{width:34px;height:34px;border-radius:10px;background:#272b36;border:1px solid #414655;color:white}
+.modal p{color:#aeb3c0;line-height:1.65;font-size:13px}.modal .field{margin:12px 0}.modal .btn{width:100%;margin-top:12px}
+.footer{color:#717786;font-size:11px;line-height:1.7;margin-top:48px;padding-top:20px;border-top:1px solid #ffffff12}.footer strong{color:#d9bd82}
+@media(max-width:760px){.sidebar{display:none}.main{padding:14px 13px 34px}.mobilehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.mobilehead .brand{margin:0;font-size:17px}.top{margin-bottom:22px}.top-left{font-size:11px}.hero{border-radius:20px;padding:25px 18px}.hero p{font-size:13px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%;padding:12px}.searchbox .btn{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.cardbody{padding:10px}.card h3{font-size:12px}.actions{flex-direction:column}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><span class="brandmark">N</span>STORE <span>NEMESIS</span></div>
+<nav class="nav">
+<div class="nav-label">PRINCIPAL</div>
+<button class="active" data-category="Todos">⌂　 Inicio</button>
+<button data-category="Model">▦　 Modelos</button>
+<button data-category="Audio">♫　 Sound & Music</button>
+<button data-category="Decal">▧　 Recursos 2D</button>
+<button data-category="MeshPart">◇　 Mallas</button>
+<button data-category="Plugin">⌘　 Plugins</button>
+<div class="nav-label">TU ESPACIO</div>
+<button id="navAdmin">⚙　 Administración</button>
+</nav>
+</aside>
+<main class="main">
+<div class="mobilehead"><div class="brand"><span class="brandmark">N</span>STORE <span>NEMESIS</span></div><button class="profile-btn" id="mobileLogin">◉ Cuenta</button></div>
+<div class="top"><div class="top-left">NEMESIS CREATOR HUB / EXPLORAR</div><div style="display:flex;align-items:center;gap:12px"><span class="gold" id="connection">CONECTANDO...</span><button class="profile-btn" id="topLogin"><span class="profile-icon">◉</span><span id="accountText">Iniciar sesión</span></button></div></div>
+<section class="hero"><div class="eyebrow">CREA · DESCUBRE · ORGANIZA</div><h1>Tu próximo proyecto<br>empieza <span class="gold">aquí.</span></h1><p>Explora recursos de Roblox, encuentra inspiración y organiza tu biblioteca de creador en un solo lugar.</p><div class="searchbox"><input id="query" placeholder="Buscar recursos por nombre, categoría o ID..." autocomplete="off"><button class="btn" id="searchButton">⌕ Buscar</button></div><div class="filters"><select id="category"><option value="Todos">Todas las categorías</option><option value="Model">Modelos</option><option value="Audio">Audio</option><option value="Decal">Recursos 2D</option><option value="MeshPart">Mallas</option><option value="Plugin">Plugins</option><option value="Video">Vídeos</option><option value="FontFamily">Fuentes</option></select><select id="sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="az">Nombre A-Z</option></select></div></section>
+<div class="sectionhead"><h2 id="heading">Explorar recursos</h2><span class="muted" id="count">Cargando...</span></div>
+<div id="results" class="grid"></div><div id="status" class="status">Conectando con STORE NEMESIS DATABASE...</div>
+<section class="panel" id="adminPanel">
+<h2>⚙ NEMESIS — Administración</h2><p class="muted">Publica, edita, oculta y elimina recursos de tu catálogo.</p>
+<form id="resourceForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label for="resourceTitle">Nombre del recurso</label><input id="resourceTitle" maxlength="100" required placeholder="Ej. Casa moderna"></div>
+<div class="field"><label for="resourceId">ID del recurso Roblox</label><input id="resourceId" maxlength="100" required placeholder="Ej. 123456789"></div>
+<div class="field"><label for="resourceCategory">Categoría</label><select id="resourceCategory"><option value="Model">Modelos</option><option value="Audio">Audio</option><option value="Decal">Recursos 2D</option><option value="MeshPart">Mallas</option><option value="Plugin">Plugins</option><option value="Video">Vídeos</option><option value="FontFamily">Fuentes</option></select></div>
+<div class="field"><label for="resourceImage">URL de imagen (opcional)</label><input id="resourceImage" type="url" placeholder="https://..."></div>
+<div class="field full"><label for="resourceDescription">Descripción</label><textarea id="resourceDescription" maxlength="500" placeholder="Describe este recurso..."></textarea></div>
+<div class="field full"><label class="checkrow"><input type="checkbox" id="resourceVisible" checked> Publicar recurso visible para todos</label></div>
+</div>
+<div class="panel-actions"><button class="btn" type="submit" id="saveResource">Publicar recurso</button><button class="btn secondary" type="button" id="cancelEdit">Limpiar formulario</button><button class="btn secondary" type="button" id="refreshResources">Actualizar catálogo</button><button class="btn danger" type="button" id="logoutButton">Cerrar sesión</button></div>
+</form><div class="status" id="adminStatus">Panel listo.</div>
+</section>
+<div class="footer"><strong>STORE NEMESIS</strong> · Proyecto independiente para descubrir y organizar recursos.<br>Roblox y Creator Store son marcas de sus respectivos propietarios.</div>
+</main></div>
+<div class="modal-backdrop" id="loginModal"><div class="modal"><div class="modal-head"><h2>Acceso de administrador</h2><button class="close" id="closeLogin">✕</button></div><p>Inicia sesión con el usuario que creaste en Supabase Authentication.</p><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit" id="loginButton">Iniciar sesión</button></form><p class="muted" id="loginStatus">Tu contraseña se envía a Supabase Auth mediante su conexión segura. No se guarda en el código.</p></div></div>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL = "https://gawzvwpahpxzhxnezjkt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cgEmOdGTJMgmIJhShOXSuw_erw_9y-v";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let resources = [];
+function setStatus(message,error=false){$("status").textContent=message;$("status").className="status"+(error?" error":"");}
+function setAdminStatus(message,error=false){$("adminStatus").textContent=message;$("adminStatus").className="status"+(error?" error":"");}
+function escapeHtml(value=""){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function openLogin(){$("loginModal").classList.add("open");}
+function closeLogin(){$("loginModal").classList.remove("open");}
+function updateAccount(){
+$("accountText").textContent=currentUser?"Mi cuenta":"Iniciar sesión";
+$("mobileLogin").textContent=currentUser?"Mi cuenta":"Iniciar sesión";
+$("navAdmin").textContent=currentUser?"⚙　 Mi administración":"⚙　 Administración";
+$("adminPanel").classList.toggle("open",Boolean(currentUser));
 }
-\</style>
-\</head>
-\<body>
-\<div class="layout">
-\<aside class="sidebar">
-\<div class="brand">\<span class="brandmark">N\</span>STORE \<span>NEMESIS\</span>\</div>
-\<nav class="nav">
-\<div class="nav-label">PRINCIPAL\</div>
-\<button class="active" data-category="Todos">⌂　 Inicio\</button>
-\<button data-category="Model">▦　 Modelos\</button>
-\<button data-category="Audio">♫　 Sound & Music\</button>
-\<button data-category="Decal">▧　 Recursos 2D\</button>
-\<button data-category="MeshPart">◇　 Mallas\</button>
-\<button data-category="Plugin">⌘　 Plugins\</button>
-\<div class="nav-label">TU ESPACIO\</div>
-\<button id="navAdmin">⚙　 Administración\</button>
-\</nav>
-\</aside>
-
-\<main class="main">
-\<div class="mobilehead">
-\<div class="brand">\<span class="brandmark">N\</span>STORE \<span>NEMESIS\</span>\</div>
-\<button class="profile-btn" id="mobileLogin">◉ Cuenta\</button>
-\</div>
-
-\<div class="top"> \<div class="top-left">NEMESIS CREATOR HUB / EXPLORAR\</div> \<div style="display\:flex;align-items\:center;gap:12px"> \<span class="gold" id="connection">CONECTANDO...\</span> \<button class="profile-btn" id="topLogin">\<span class="profile-icon">◉\</span>\<span id="accountText">Iniciar sesión\</span>\</button> \</div> \</div>
-
-\<section class="hero"> \<div class="eyebrow">CREA · DESCUBRE · ORGANIZA\</div> \<h1>Tu próximo proyecto\<br>empieza \<span class="gold">aquí.\</span>\</h1> \<p>Explora recursos de Roblox, encuentra inspiración y organiza tu biblioteca de creador en un solo lugar.\</p> \<div class="searchbox"> \<input id="query" placeholder="Buscar recursos por nombre, categoría o ID..." autocomplete="off"> \<button class="btn" id="searchButton">⌕ Buscar\</button> \</div> \<div class="filters"> \<select id="category"> \<option value="Todos">Todas las categorías\</option> \<option value="Model">Modelos\</option> \<option value="Audio">Audio\</option> \<option value="Decal">Recursos 2D\</option> \<option value="MeshPart">Mallas\</option> \<option value="Plugin">Plugins\</option> \<option value="Video">Vídeos\</option> \<option value="FontFamily">Fuentes\</option> \</select> \<select id="sort"> \<option value="newest">Más recientes\</option> \<option value="oldest">Más antiguos\</option> \<option value="az">Nombre A-Z\</option> \</select> \</div> \</section>
-
-\<div class="sectionhead"> \<h2 id="heading">Explorar recursos\</h2> \<span class="muted" id="count">Cargando...\</span> \</div> \<div id="results" class="grid">\</div> \<div id="status" class="status">Conectando con STORE NEMESIS DATABASE...\</div>
-
-\<section class="panel" id="adminPanel">
-\<h2>⚙ NEMESIS — Administración\</h2>
-\<p class="muted">Publica, edita, oculta y elimina recursos de tu catálogo.\</p>
-\<form id="resourceForm">
-\<input type="hidden" id="editId">
-\<div class="formgrid">
-\<div class="field">
-\<label for="resourceTitle">Nombre del recurso\</label>
-\<input id="resourceTitle" maxlength="100" required placeholder="Ej. Casa moderna">
-\</div>
-\<div class="field">
-\<label for="resourceId">ID del recurso Roblox\</label>
-\<input id="resourceId" maxlength="100" required placeholder="Ej. 123456789">
-\</div>
-\<div class="field">
-\<label for="resourceCategory">Categoría\</label>
-\<select id="resourceCategory">
-\<option value="Model">Modelos\</option>
-\<option value="Audio">Audio\</option>
-\<option value="Decal">Recursos 2D\</option>
-\<option value="MeshPart">Mallas\</option>
-\<option value="Plugin">Plugins\</option>
-\<option value="Video">Vídeos\</option>
-\<option value="FontFamily">Fuentes\</option>
-\</select>
-\</div>
-\<div class="field">
-\<label for="resourceImage">URL de imagen (opcional)\</label>
-\<input id="resourceImage" type="url" placeholder="https\://...">
-\</div>
-\<div class="field full">
-\<label for="resourceDescription">Descripción\</label>
-\<textarea id="resourceDescription" maxlength="500" placeholder="Describe este recurso...">\</textarea>
-\</div>
-\<div class="field full">
-\<label class="checkrow">\<input type="checkbox" id="resourceVisible" checked> Publicar recurso visible para todos\</label>
-\</div>
-\</div>
-\<div class="panel-actions">
-\<button class="btn" type="submit" id="saveResource">Publicar recurso\</button>
-\<button class="btn secondary" type="button" id="cancelEdit">Limpiar formulario\</button>
-\<button class="btn secondary" type="button" id="refreshResources">Actualizar catálogo\</button>
-\<button class="btn danger" type="button" id="logoutButton">Cerrar sesión\</button>
-\</div>
-\</form>
-\<div class="status" id="adminStatus">Panel listo.\</div>
-\</section>
-
-\<div class="footer">
-\<strong>STORE NEMESIS\</strong> · Proyecto independiente para descubrir y organizar recursos.
-Roblox y Creator Store son marcas de sus respectivos propietarios.
-\</div>
-\</main>
-\</div>
-
-\<div class="modal-backdrop" id="loginModal"> \<div class="modal"> \<div class="modal-head"> \<h2>Acceso de administrador\</h2> \<button class="close" id="closeLogin">✕\</button> \</div> \<p>Inicia sesión con el usuario que creaste en Supabase Authentication.\</p> \<form id="loginForm"> \<div class="field"> \<label for="email">Correo electrónico\</label> \<input id="email" type="email" autocomplete="username" required> \</div> \<div class="field"> \<label for="password">Contraseña\</label> \<input id="password" type="password" autocomplete="current-password" required> \</div> \<button class="btn" type="submit" id="loginButton">Iniciar sesión\</button> \</form> \<p class="muted" id="loginStatus">Tu contraseña se envía a Supabase Auth mediante su conexión segura. No se guarda en el código.\</p> \</div> \</div>
-
-\<script type="module"> import { createClient } from "[https://esm.sh/@supabase/supabase-js@2](https://esm.sh/@supabase/supabase-js@2)";  const SUPABASE_URL = "[https://gawzvwpahpxzhxnezjkt.supabase.co](https://gawzvwpahpxzhxnezjkt.supabase.co)"; const SUPABASE_KEY = "sb_publishable_cgEmOdGTJMgmIJhShOXSuw_erw_9y-v";  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);  const $ = id => document.getElementById(id); let currentUser = null; let resources = [];  function setStatus(message, error = false) {   $("status").textContent = message;   $("status").className = "status" + (error ? " error" : ""); }  function setAdminStatus(message, error = false) {   $("adminStatus").textContent = message;   $("adminStatus").className = "status" + (error ? " error" : ""); }  function escapeHtml(value = "") {   return String(value).replace(/[&<>"']/g, char => ({     "&": "\&amp;",     "<": "\&lt;",     ">": "\&gt;",     '"': "\&quot;",     "'": "\&#39;"   })[char]); }  function openLogin() {   $("loginModal").classList.add("open"); }  function closeLogin() {   $("loginModal").classList.remove("open"); }  function updateAccount() {   $("accountText").textContent = currentUser ? "Mi cuenta" : "Iniciar sesión";   $("mobileLogin").textContent = currentUser ? "Mi cuenta" : "Iniciar sesión";   $("navAdmin").textContent = currentUser ? "⚙　 Mi administración" : "⚙　 Administración";   $("adminPanel").classList.toggle("open", Boolean(currentUser)); }  function resetForm() {   $("resourceForm").reset();   $("editId").value = "";   $("resourceVisible").checked = true;   $("saveResource").textContent = "Publicar recurso"; }  function renderResources() {   const query = $("query").value.trim().toLowerCase();   const category = $("category").value;   const sort = $("sort").value;    let filtered = resources.filter(item => {     const matchesCategory = category === "Todos" || item.category === category;     const text = [item.title, item.description, item.resource_id, item.category].join(" ").toLowerCase();     return matchesCategory && (!query || text.includes(query));   });    if (sort === "newest") filtered.sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));   if (sort === "oldest") filtered.sort((a,b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));   if (sort === "az") filtered.sort((a,b) => a.title.localeCompare(b.title));    $("results").innerHTML = "";   $("count").textContent = filtered.length + " recursos";   $("heading").textContent = query ? "Resultados de búsqueda" : "Explorar recursos";    if (!filtered.length) {     setStatus("No hay recursos que coincidan con tu búsqueda.");     return;   }    setStatus("Catálogo actualizado desde Supabase.");    filtered.forEach(item => {     const card = document.createElement("article");     card.className = "card";      const image = item.image_url       ? \`\<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy">\`       : "◇";      card.innerHTML = \`       \<div class="thumb">${image}\</div>       \<div class="cardbody">         \<div class="type">${escapeHtml(item.category)}\</div>         \<h3>${escapeHtml(item.title)}\</h3>         \<div class="description">${escapeHtml(item.description || "Recurso de STORE NEMESIS.")}\</div>         \<div class="actions">           \<button class="copy">Copiar ID\</button>           \<button class="openResource">Ver recurso ↗\</button>         \</div>         ${currentUser ? \`           \<div class="actions">             \<button class="editResource">Editar\</button>             \<button class="toggleVisibility">${item.is_visible ? "Ocultar" : "Mostrar"}\</button>             \<button class="deleteResource">Eliminar\</button>           \</div>         \` : ""}         ${!item.is_visible ? '\<div class="type">OCULTO · SOLO ADMINISTRACIÓN\</div>' : ""}       \</div>\`;      card.querySelector(".copy").addEventListener("click", async () => {       try {         await navigator.clipboard.writeText(String(item.resource_id));         card.querySelector(".copy").textContent = "¡Copiado!";         setTimeout(() => card.querySelector(".copy").textContent = "Copiar ID", 1200);       } catch {         alert("No se pudo copiar el ID en este navegador.");       }     });      card.querySelector(".openResource").addEventListener("click", () => {       window\.open("[https://create.roblox.com/store/asset/](https://create.roblox.com/store/asset/)" + encodeURIComponent(item.resource_id), "\_blank", "noopener");     });      if (currentUser) {       card.querySelector(".editResource").addEventListener("click", () => editResource(item));       card.querySelector(".toggleVisibility").addEventListener("click", () => toggleVisibility(item));       card.querySelector(".deleteResource").addEventListener("click", () => deleteResource(item));     }      $("results").appendChild(card);   }); }  async function loadResources() {   setStatus("Cargando recursos desde Supabase...");   const { data, error } = await supabase     .from("resources")     .select("\*")     .order("created_at", { ascending: false });    if (error) {     setStatus("Error cargando recursos: " + error.message, true);     return;   }    resources = data || [];   renderResources(); }  async function refreshSession() {   const { data } = await supabase.auth.getSession();   currentUser = data.session?.user || null;   updateAccount();   await loadResources(); }  async function login(event) {   event.preventDefault();   $("loginButton").disabled = true;   $("loginStatus").textContent = "Comprobando acceso...";    const { data, error } = await supabase.auth.signInWithPassword({     email: $("email").value.trim(),     password: $("password").value   });    $("loginButton").disabled = false;    if (error) {     $("loginStatus").textContent = "No se pudo iniciar sesión: " + error.message;     return;   }    currentUser = data.user;   $("password").value = "";   closeLogin();   updateAccount();   await loadResources();   setAdminStatus("Sesión iniciada. Las políticas RLS de Supabase controlan los permisos de escritura."); }  async function logout() {   const { error } = await supabase.auth.signOut();   if (error) {     setAdminStatus("Error al cerrar sesión: " + error.message, true);     return;   }   currentUser = null;   updateAccount();   resetForm();   await loadResources();   setAdminStatus("Sesión cerrada."); }  function editResource(item) {   $("editId").value = item.id;   $("resourceTitle").value = item.title || "";   $("resourceId").value = item.resource_id || "";   $("resourceCategory").value = item.category || "Model";   $("resourceImage").value = item.image_url || "";   $("resourceDescription").value = item.description || "";   $("resourceVisible").checked = Boolean(item.is_visible);   $("saveResource").textContent = "Guardar cambios";   $("adminPanel").scrollIntoView({ behavior: "smooth" });   setAdminStatus("Editando: " + item.title); }  async function saveResource(event) {   event.preventDefault();    if (!currentUser) {     setAdminStatus("Debes iniciar sesión.", true);     return;   }    const item = {     title: $("resourceTitle").value.trim(),     resource_id: $("resourceId").value.trim(),     category: $("resourceCategory").value,     image_url: $("resourceImage").value.trim() || null,     description: $("resourceDescription").value.trim() || null,     is_visible: $("resourceVisible").checked   };    if (!item.title || !item.resource_id) {     setAdminStatus("Completa el nombre y el ID del recurso.", true);     return;   }    $("saveResource").disabled = true;   const editId = $("editId").value;   let result;    if (editId) {     result = await supab
+function resetForm(){$("resourceForm").reset();$("editId").value="";$("resourceVisible").checked=true;$("saveResource").textContent="Publicar recurso";}
+function renderResources(){
+const query=$("query").value.trim().toLowerCase(),category=$("category").value,sort=$("sort").value;
+let filtered=resources.filter(item=>{
+const matchesCategory=category==="Todos"||item.category===category;
+const searchable=[item.title,item.description,item.resource_id,item.category].join(" ").toLowerCase();
+return matchesCategory&&(!query||searchable.includes(query));
+});
+if(sort==="newest")filtered.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+if(sort==="oldest")filtered.sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0));
+if(sort==="az")filtered.sort((a,b)=>(a.title||"").localeCompare(b.title||""));
+$("results").innerHTML="";$("count").textContent=filtered.length+" recursos";
+$("heading").textContent=query?"Resultados de búsqueda":"Explorar recursos";
+if(!filtered.length){setStatus(resources.length?"No hay recursos que coincidan con tu búsqueda.":"Todavía no hay recursos publicados.");return;}
+setStatus("Catálogo actualizado desde Supabase.");
+filtered.forEach(item=>{
+const card=document.createElement("article");card.className="card";
+const thumb=document.createElement("div");thumb.className="thumb";
+if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title||"Recurso";img.loading="lazy";img.onerror=()=>{thumb.textContent="◇";};thumb.appendChild(img);}else{thumb.textContent="◇";}
+const body=document.createElement("div");body.className="cardbody";
+const type=document.createElement("div");type.className="type";type.textContent=item.category||"Recurso";
+const title=document.createElement("h3");title.textContent=item.title||"Sin título";
+const desc=document.createElement("div");desc.className="description";desc.textContent=item.description||"Recurso de STORE NEMESIS.";
+const actions=document.createElement("div");actions.className="actions";
+const copy=document.createElement("button");copy.className="copy";copy.textContent="Copiar ID";
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(String(item.resource_id));copy.textContent="¡Copiado!";}catch(e){copy.textContent="No disponible";}setTimeout(()=>copy.textContent="Copiar ID",1300);});
+const open=document.createElement("button");open.textContent="Ver recurso ↗";open.addEventListener("click",()=>window.open("https://create.roblox.com/store/asset/"+encodeURIComponent(item.resource_id),"_blank","noopener"));
+actions.append(copy,open);body.append(type,title,desc,actions);
+if(currentUser){
+const adminActions=document.createElement("div");adminActions.className="actions";
+const edit=document.createElement("button");edit.textContent="Editar";edit.addEventListener("click",()=>editResource(item));
+const toggle=document.createElement("button");toggle.textContent=item.is_visible?"Ocultar":"Mostrar";toggle.addEventListener("click",()=>toggleVisibility(item));
+const del=document.createElement("button");del.textContent="Eliminar";del.addEventListener("click",()=>deleteResource(item));
+adminActions.append(edit,toggle,del);body.appendChild(adminActions);
+if(!item.is_visible){const hidden=document.createElement("div");hidden.className="type";hidden.textContent="OCULTO · SOLO ADMINISTRACIÓN";body.appendChild(hidden);}
+}
+card.append(thumb,body);$("results").appendChild(card);
+});
+}
+async function loadResources(){
+setStatus("Cargando recursos desde Supabase...");
+const {data,error}=await supabase.from("resources").select("*").order("created_at",{ascending:false});
+if(error){setStatus("Error cargando recursos: "+error.message,true);return;}
+resources=data||[];renderResources();
+}
+async function refreshSession(){
+const {data,error}=await supabase.auth.getSession();
+if(error){setStatus("No se pudo comprobar la sesión: "+error.message,true);return;}
+currentUser=data.session?.user||null;updateAccount();await loadResources();
+$("connection").textContent="● CONECTADO";$("connection").style.color="#79d7a2";
+}
+async function login(event){
+event.preventDefault();$("loginButton").disabled=true;$("loginStatus").textContent="Comprobando acceso...";
+const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+$("loginButton").disabled=false;
+if(error){$("loginStatus").textContent="No se pudo iniciar sesión: "+error.message;return;}
+currentUser=data.user;$("password").value="";closeLogin();updateAccount();await loadResources();setAdminStatus("Sesión iniciada. Supabase RLS controla los permisos de escritura.");
+}
+async function logout(){
+const {error}=await supabase.auth.signOut();if(error){setAdminStatus("Error al cerrar sesión: "+error.message,true);return;}
+currentUser=null;updateAccount();resetForm();await loadResources();setAdminStatus("Sesión cerrada.");
+}
+function editResource(item){
+$("editId").value=item.id;$("resourceTitle").value=item.title||"";$("resourceId").value=item.resource_id||"";
+$("resourceCategory").value=item.category||"Model";$("resourceImage").value=item.image_url||"";
+$("resourceDescription").value=item.description||"";$("resourceVisible").checked=Boolean(item.is_visible);
+$("saveResource").textContent="Guardar cambios";$("adminPanel").scrollIntoView({behavior:"smooth"});setAdminStatus("Editando: "+item.title);
+}
+async function saveResource(event){
+event.preventDefault();if(!currentUser){setAdminStatus("Debes iniciar sesión.",true);return;}
+const item={title:$("resourceTitle").value.trim(),resource_id:$("resourceId").value.trim(),category:$("resourceCategory").value,image_url:$("resourceImage").value.trim()||null,description:$("resourceDescription").value.trim()||null,is_visible:$("resourceVisible").checked};
+if(!item.title||!item.resource_id){setAdminStatus("Completa el nombre y el ID del recurso.",true);return;}
+$("saveResource").disabled=true;const editId=$("editId").value;
+let response=editId?await supabase.from("resources").update(item).eq("id",editId):await supabase.from("resources").insert(item);
+$("saveResource").disabled=false;
+if(response.error){setAdminStatus("No se pudo guardar: "+response.error.message,true);return;}
+resetForm();await loadResources();setAdminStatus(editId?"Recurso actualizado correctamente.":"Recurso publicado correctamente.");
+}
+async function toggleVisibility(item){
+const {error}=await supabase.from("resources").update({is_visible:!item.is_visible}).eq("id",item.id);
+if(error){setAdminStatus("No se pudo cambiar la visibilidad: "+error.message,true);return;}
+await loadResources();setAdminStatus("Visibilidad actualizada.");
+}
+async function deleteResource(item){
+if(!confirm("¿Eliminar «"+item.title+"» permanentemente?"))return;
+const {error}=await supabase.from("resources").delete().eq("id",item.id);
+if(error){setAdminStatus("No se pudo eliminar: "+error.message,true);return;}
+await loadResources();setAdminStatus("Recurso eliminado.");
+}
+$("topLogin").addEventListener("click",()=>currentUser?$("adminPanel").scrollIntoView({behavior:"smooth"}):openLogin());
+$("mobileLogin").addEventListener("click",()=>currentUser?$("adminPanel").scrollIntoView({behavior:"smooth"}):openLogin());
+$("navAdmin").addEventListener("click",()=>currentUser?$("adminPanel").scrollIntoView({behavior:"smooth"}):openLogin());
+$("closeLogin").addEventListener("click",closeLogin);
+$("loginModal").addEventListener("click",event=>{if(event.target===$("loginModal"))closeLogin();});
+$("loginForm").addEventListener("submit",login);
+$("resourceForm").addEventListener("submit",saveResource);
+$("cancelEdit").addEventListener("click",resetForm);
+$("refreshResources").addEventListener("click",loadResources);
+$("logoutButton").addEventListener("click",logout);
+$("searchButton").addEventListener("click",renderResources);
+$("query").addEventListener("input",renderResources);
+$("category").addEventListener("change",renderResources);
+$("sort").addEventListener("change",renderResources);
+document.querySelectorAll(".nav button[data-category]").forEach(button=>button.addEventListener("click",()=>{
+$("category").value=button.dataset.category;document.querySelectorAll(".nav button[data-category]").forEach(b=>b.classList.toggle("active",b===button));renderResources();
+}));
+supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccount();loadResources();});
+refreshSession();
+</script>
+</body>
+</html>
