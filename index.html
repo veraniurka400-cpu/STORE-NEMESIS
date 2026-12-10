@@ -181,7 +181,21 @@ event.preventDefault();if(!currentUser){setAdminStatus("Debes iniciar sesión.",
 const item={title:$("resourceTitle").value.trim(),resource_id:$("resourceId").value.trim(),category:$("resourceCategory").value,image_url:$("resourceImage").value.trim()||null,description:$("resourceDescription").value.trim()||null,is_visible:$("resourceVisible").checked};
 if(!item.title||!item.resource_id){setAdminStatus("Completa el nombre y el ID del recurso.",true);return;}
 $("saveResource").disabled=true;const editId=$("editId").value;
-let response=editId?await supabase.from("resources").update(item).eq("id",editId):await supabase.from("resources").insert(item);
+let response;
+if(editId){
+  response=await supabase.from("resources").update(item).eq("id",editId);
+}else{
+  // El ID lo genera Supabase. Nunca incluir id en el INSERT.
+  const newResource={
+    title:item.title,
+    resource_id:item.resource_id,
+    category:item.category,
+    image_url:item.image_url,
+    description:item.description,
+    is_visible:item.is_visible
+  };
+  response=await supabase.from("resources").insert(newResource).select("id").single();
+}
 $("saveResource").disabled=false;
 if(response.error){setAdminStatus("No se pudo guardar: "+response.error.message,true);return;}
 resetForm();await loadResources();setAdminStatus(editId?"Recurso actualizado correctamente.":"Recurso publicado correctamente.");
