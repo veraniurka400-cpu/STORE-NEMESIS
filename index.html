@@ -49,6 +49,63 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .modal p{color:#aeb3c0;line-height:1.65;font-size:13px}.modal .field{margin:12px 0}.modal .btn{width:100%;margin-top:12px}
 .footer{color:#717786;font-size:11px;line-height:1.7;margin-top:48px;padding-top:20px;border-top:1px solid #ffffff12}.footer strong{color:#d9bd82}
 @media(max-width:760px){.sidebar{display:none}.main{padding:14px 13px 34px}.mobilehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.mobilehead .brand{margin:0;font-size:17px}.top{margin-bottom:22px}.top-left{font-size:11px}.hero{border-radius:20px;padding:25px 18px}.hero p{font-size:13px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%;padding:12px}.searchbox .btn{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.cardbody{padding:10px}.card h3{font-size:12px}.actions{flex-direction:column}.formgrid{grid-template-columns:1fr}}
+
+/* NEMESIS PREMIUM MOTION LAYER */
+:root{--gold2:#ffe5a0;--glow:rgba(237,189,91,.18)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 78% -10%,rgba(190,137,54,.22),transparent 34%),radial-gradient(ellipse at 4% 45%,rgba(53,64,104,.12),transparent 30%),linear-gradient(145deg,#08090e,#0b0d14 55%,#090a0f)}
+.sidebar{background:rgba(10,12,19,.88);backdrop-filter:blur(18px);border-right-color:rgba(237,189,91,.13)}
+.brandmark{box-shadow:0 0 22px rgba(237,189,91,.12);transition:transform .35s,box-shadow .35s}
+.brand:hover .brandmark{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 28px rgba(237,189,91,.28)}
+.nav button{position:relative;overflow:hidden;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.nav button:hover{transform:translateX(4px)}
+.nav button.active:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:0 5px 5px 0;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.main{animation:pageEnter .65s cubic-bezier(.2,.7,.2,1) both}
+.top{padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.055)}
+#connection{font-size:10px;letter-spacing:1.2px;font-weight:850}
+.hero{isolation:isolate;box-shadow:0 24px 70px rgba(0,0,0,.22);background:linear-gradient(115deg,rgba(25,27,39,.96),rgba(15,17,25,.96) 58%,rgba(47,35,17,.94));}
+.hero:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-90px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(237,189,91,.22),rgba(237,189,91,0) 68%);animation:goldPulse 6s ease-in-out infinite alternate}
+.hero:after{content:"N";position:absolute;z-index:-1;right:5%;bottom:-100px;font-size:clamp(180px,28vw,340px);font-weight:1000;line-height:1;color:rgba(255,255,255,.025);pointer-events:none}
+.hero h1{letter-spacing:-2px}
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.searchbox{transition:border-color .25s,box-shadow .25s,transform .25s}
+.searchbox:focus-within{border-color:rgba(237,189,91,.65);box-shadow:0 0 0 4px rgba(237,189,91,.08),0 12px 35px rgba(0,0,0,.2);transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;transition:transform .22s,filter .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 9px 24px rgba(189,132,46,.2)}
+.btn:active,.actions button:active{transform:scale(.97)}
+.profile-btn,.filters select,.field input,.field textarea,.field select{transition:border-color .22s,box-shadow .22s,background .22s}
+.profile-btn:hover{border-color:rgba(237,189,91,.5);background:#201d18}
+.filters select:focus,.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:rgba(237,189,91,.65);box-shadow:0 0 0 3px rgba(237,189,91,.08)}
+.grid{perspective:1000px}
+.card{position:relative;box-shadow:0 12px 30px rgba(0,0,0,.12);animation:cardEnter .55s cubic-bezier(.2,.75,.25,1) both}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid transparent;pointer-events:none;transition:border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 22px 45px rgba(0,0,0,.28)}
+.card:hover:after{border-color:rgba(237,189,91,.28);box-shadow:inset 0 0 24px rgba(237,189,91,.035)}
+.thumb{position:relative}
+.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,10,.28),transparent 55%);pointer-events:none}
+.thumb img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.card:hover .thumb img{transform:scale(1.07);filter:saturate(1.12)}
+.card h3{transition:color .2s}
+.card:hover h3{color:var(--gold2)}
+.actions button{transition:transform .2s,border-color .2s,background .2s,color .2s}
+.actions button:hover{transform:translateY(-2px);border-color:rgba(237,189,91,.5);color:var(--gold2)}
+.actions .copy:hover{background:#49371c}
+.status,.panel{box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.panel{border-color:rgba(237,189,91,.2);background:linear-gradient(145deg,rgba(20,22,31,.98),rgba(13,15,22,.98));animation:panelEnter .4s ease both}
+.panel h2{letter-spacing:-.5px}
+.modal-backdrop.open{animation:backdropIn .22s ease both}
+.modal{box-shadow:0 30px 100px rgba(0,0,0,.55);animation:modalEnter .32s cubic-bezier(.2,.8,.2,1) both}
+.close{transition:transform .2s,background .2s}
+.close:hover{transform:rotate(90deg);background:#493333}
+.footer{border-top-color:rgba(237,189,91,.12)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes panelEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalEnter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes goldPulse{from{transform:scale(.9);opacity:.65}to{transform:scale(1.13);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
